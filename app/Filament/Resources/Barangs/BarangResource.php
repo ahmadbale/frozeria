@@ -25,6 +25,12 @@ class BarangResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'nama_barang';
 
+     protected static ?string $navigationLabel = 'Data Barang';
+
+    protected static ?string $modelLabel = 'Barang';
+
+    protected static ?string $pluralModelLabel = 'Daftar Barang';
+
     public static function form(Schema $schema): Schema
     {
         return BarangForm::configure($schema);
