@@ -2,7 +2,7 @@
     <div class="bg-white rounded-lg shadow-lg border border-gray-200 w-[950px]">
         <div class="border-b border-gray-200 p-4">
             <h3 class="text-lg font-semibold text-gray-800 flex items-center">
-                🤖 <span class="ml-2">AI Assistant Gudang</span>
+                🤖 <span class="ml-2">Loka Asisten</span>
             </h3>
             <p class="text-sm text-gray-600 mt-1">Tanyakan tentang stok barang, gudang, atau informasi lainnya</p>
         </div>
