@@ -18,6 +18,14 @@ class BarangForm
                     ->required(),
                 TextInput::make('nama_barang')
                     ->required(),
+                Select::make('supplier_id')
+                    ->label('supplier')
+                    ->relationship('supplier','nama_supplier')
+                    ->searchable()
+                    ->preload()
+                    ->required()
+                ->placeholder('Pilih Supplier')
+                ->helperText('Pilih supplier dari daftar yang tersedia.'),
                 Select::make('jenis_barang')
                     ->options([
             'Elektronik' => 'Elektronik',
