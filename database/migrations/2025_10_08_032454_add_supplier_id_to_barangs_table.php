@@ -14,6 +14,7 @@ return new class extends Migration
         });
     }
 
+
     public function down(): void
     {
         Schema::table('barangs', function (Blueprint $table) {

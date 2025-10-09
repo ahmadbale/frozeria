@@ -19,7 +19,7 @@ class BarangForm
                 TextInput::make('nama_barang')
                     ->required(),
                 Select::make('supplier_id')
-                    ->label('supplier')
+                    ->label('Supplier')
                     ->relationship('supplier','nama_supplier')
                     ->searchable()
                     ->preload()
