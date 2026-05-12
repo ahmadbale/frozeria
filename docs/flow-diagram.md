@@ -45,7 +45,7 @@ sequenceDiagram
     DB-->>App: Data barang
     App-->>UI: Tabel barang
 
-    Admin->>UI: Klik Tambah Barang
+    Admin->>UI: Klik Tambah Bar
     UI->>App: Submit form (data + foto)
     App->>FS: Simpan foto ke storage/app/public/barang
     App->>DB: Simpan data barang (path foto)

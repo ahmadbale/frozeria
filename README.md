@@ -21,7 +21,7 @@ Frozeria adalah aplikasi manajemen gudang berbasis Laravel 12 + Filament v4. Apl
 - PHP ^8.2
 - Composer
 - Node.js + npm
-- Database (SQLite default tersedia di `database/database.sqlite`)
+- Database bebas (Tetapi saya menggunakan PHP My Admin)
 
 ## Build & jalankan dari awal (Windows/Laragon)
 1) **Install dependency**
