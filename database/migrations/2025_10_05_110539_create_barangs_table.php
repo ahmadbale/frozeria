@@ -13,14 +13,17 @@ return new class extends Migration
     {
         Schema::create('barangs', function (Blueprint $table) {
             $table->id();
-            $table->string('kode_barang')->unique();
+            $table->foreignId('kategori_id')->constrained('kategori')->cascadeOnDelete();
             $table->string('nama_barang');
-            $table->enum('jenis_barang', ['Elektronik', 'Furniture', 'Pakaian', 'Makanan', 'Minuman', 'Alat Tulis', 'Lainnya']);
-            $table->integer('jumlah_stok');
-            $table->decimal('harga', 12, 2);
-            $table->date('tanggal_masuk');
-            $table->string('gambar')->nullable();
-            $table->string('keterangan')->nullable();
+            $table->string('satuan')->nullable();
+            $table->integer('jumlah_stok')->default(0);
+            $table->integer('stok_minimum')->default(0);
+            $table->decimal('harga_jual', 15, 2)->default(0);
+            $table->decimal('harga_beli', 15, 2)->default(0);
+            $table->string('berat_ukuran')->nullable();
+            $table->string('lokasi_simpan')->nullable();
+            $table->string('foto')->nullable();
+            $table->text('deskripsi')->nullable();
             $table->timestamps();
         });
     }

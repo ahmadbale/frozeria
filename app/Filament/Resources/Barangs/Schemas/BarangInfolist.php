@@ -33,7 +33,7 @@ class BarangInfolist
                     ->label('Harga'),
                 TextEntry::make('tanggal_masuk')
                     ->date(),
-                ImageEntry::make('gambar')
+                ImageEntry::make('foto')
                     ->label('Gambar Barang')
                     ->disk('public')
                     ->size(200)

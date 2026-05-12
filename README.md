@@ -1,61 +1,106 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Frozeria — Sistem Gudang (Laravel + Filament)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Frozeria adalah aplikasi manajemen gudang berbasis Laravel 12 + Filament v4. Aplikasi ini menyediakan panel admin untuk mengelola **Kategori** dan **Barang**, lengkap dengan upload foto, stok, harga, dan laporan ringkas di dashboard.
 
-## About Laravel
+## Ringkasan fitur
+- Panel admin Filament (`/admin`).
+- CRUD barang & kategori.
+- Upload gambar barang (disk `public`).
+- Dashboard statistik & tabel ringkasan.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Struktur proyek (ringkas)
+- `app/Filament/Resources` — definisi CRUD Filament (form, table, halaman).
+- `app/Filament/Pages` — halaman khusus (contoh: dashboard/panduan).
+- `app/Filament/Widgets` — widget dashboard (statistik & tabel).
+- `app/Models` — model Eloquent (`Barang`, `Kategori`, `User`).
+- `database/migrations` — skema tabel.
+- `resources/views` — halaman Blade custom.
+- `public/` — aset publik, termasuk `public/storage` untuk gambar.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Prasyarat
+- PHP ^8.2
+- Composer
+- Node.js + npm
+- Database (SQLite default tersedia di `database/database.sqlite`)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Build & jalankan dari awal (Windows/Laragon)
+1) **Install dependency**
 
-## Learning Laravel
+```powershell
+cd d:\laragon\www\frozeria
+composer install
+npm install
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+2) **Siapkan env & key**
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+```powershell
+copy .env.example .env
+php artisan key:generate
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+3) **Migrasi database**
 
-## Laravel Sponsors
+```powershell
+php artisan migrate
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+4) **Buat link storage untuk gambar**
 
-### Premium Partners
+```powershell
+php artisan storage:link
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+5) **Build asset frontend**
 
-## Contributing
+```powershell
+npm run build
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+6) **Jalankan aplikasi**
 
-## Code of Conduct
+```powershell
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Admin panel tersedia di: `http://127.0.0.1:8000/admin`
 
-## Security Vulnerabilities
+## Build cepat untuk development
+Jika ingin dev server Vite + Laravel jalan bareng, gunakan:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```powershell
+composer run dev
+```
 
-## License
+## Diagram flow (ringkas)
+Diagram lengkap tersedia di `docs/flow-diagram.md`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```mermaid
+flowchart TB
+	User((User)) --> Browser[Browser]
+	Browser -->|HTTP| Laravel[Laravel App]
+
+	subgraph Filament_Admin[Filament Admin]
+		Dashboard[Dashboard Widgets]
+		BarangRes[Barang Resource]
+		KategoriRes[Kategori Resource]
+	end
+
+	Laravel --> Filament_Admin
+
+	BarangRes -->|Form Upload| Storage[(storage/app/public)]
+	Storage --> PublicStorage[public/storage]
+	PublicStorage --> Browser
+
+	BarangRes --> DB[(Database)]
+	KategoriRes --> DB
+	Dashboard --> DB
+```
+
+## Catatan penting
+- Gambar barang disimpan di `storage/app/public/barang` dan diakses via `public/storage`.
+- Pastikan `php artisan storage:link` sudah sukses agar gambar tampil.
+
+## Troubleshooting singkat
+- **Gambar tidak tampil**: pastikan `public/storage` terhubung ke `storage/app/public`.
+- **Migrasi gagal**: cek koneksi DB di `.env`.

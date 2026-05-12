@@ -11,24 +11,27 @@ class Barang extends Model
     use HasFactory;
 
     protected $fillable = [
-        'kode_barang',
+        'kategori_id',
         'nama_barang',
-        'supplier_id',
-        'jenis_barang',
+        'satuan',
         'jumlah_stok',
-        'harga',
-        'tanggal_masuk',
-        'gambar', 
+        'stok_minimum',
+        'harga_jual',
+        'harga_beli',
+        'berat_ukuran',
+        'lokasi_simpan',
+        'foto',
+        'deskripsi',
     ];
 
     protected $casts = [
-        'tanggal_masuk' => 'date',
-        'harga' => 'decimal:2',
+        'harga_jual' => 'decimal:2',
+        'harga_beli' => 'decimal:2',
     ];
 
-    //Function untuk merelasikan tabel barang dengan supplier
-    public function supplier(): BelongsTo
+    // Relasi ke Kategori
+    public function kategori(): BelongsTo
     {
-        return $this->belongsTo(Supplier::class);
+        return $this->belongsTo(Kategori::class);
     }
 }

@@ -3,9 +3,11 @@
 namespace App\Filament\Resources\Barangs\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
+use Filament\Actions\DeleteAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
@@ -18,47 +20,41 @@ class BarangsTable
         return $table
             ->striped()
             ->columns([
-                TextColumn::make('kode_barang')
-                    ->searchable()
-                    ->alignCenter(),
+                ImageColumn::make('foto')
+                    ->alignCenter()
+                    ->label('Foto')
+                    ->disk('public')
+                    ->square()
+                    ->size(100)
+                    ->defaultImageUrl(url('/images/no-image.png')),
                 TextColumn::make('nama_barang')
                     ->alignCenter()
-                    ->wrap() 
+                    ->wrap()
                     ->lineClamp(2)
                     ->searchable(),
-                TextColumn::make('jenis_barang')
-                    ->alignCenter()
-                    ->badge()
-                    ->color(fn (string $state): string|array => match ($state) {
-                        'Elektronik' => Color::Purple,
-                        'Furniture' => Color::Green,
-                        'Pakaian' => Color::Yellow,
-                        'Makanan' => Color::Teal,
-                        'Minuman' => Color::Blue,
-                        'Alat Tulis' => Color::Red,
-                        'Lainnya' => Color::Neutral,
-                    }),
+
                 TextColumn::make('jumlah_stok')
                     ->numeric()
                     ->sortable()
-                   ->alignCenter(),
-                TextColumn::make('harga')
-                 ->alignCenter()
-                     ->money('IDR', locale: 'id')
-                    ->label('Harga')
-                    ->sortable(),
-                // TextColumn::make('tanggal_masuk')
-                //     ->date()
-                //     ->sortable(),
-                ImageColumn::make('gambar')
                     ->alignCenter()
-                    ->label('Gambar')
-                    ->disk('public')
-                    ->square() // Bentuk kotak
-                    ->size(100)
-                    ->defaultImageUrl(url('/images/no-image.png')),
-                // TextColumn::make('keterangan')
-                //     ->searchable(),
+                    ->label('Stok'),
+                TextColumn::make('satuan')
+                    ->alignCenter()
+                    ->label('Satuan'),
+                TextColumn::make('harga_jual')
+                    ->alignCenter()
+                    ->money('IDR', locale: 'id')
+                    ->label('Harga Jual')
+                    ->sortable(),
+                TextColumn::make('harga_beli')
+                    ->alignCenter()
+                    ->money('IDR', locale: 'id')
+                    ->label('Harga Beli')
+                    ->sortable(),
+                TextColumn::make('lokasi_simpan')
+                    ->alignCenter()
+                    ->label('Lokasi'),
+                
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -71,9 +67,12 @@ class BarangsTable
             ->filters([
                 //
             ])
-            ->recordActions([
+           ->recordActions([
+            ActionGroup::make([
                 ViewAction::make(),
                 EditAction::make(),
+                DeleteAction::make(),
+            ])
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

@@ -6,6 +6,7 @@ use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
 
 class BarangForm
@@ -14,46 +15,55 @@ class BarangForm
     {
         return $schema
             ->components([
-                TextInput::make('kode_barang')
-                    ->required(),
-                TextInput::make('nama_barang')
-                    ->required(),
-                Select::make('supplier_id')
-                    ->label('Supplier')
-                    ->relationship('supplier','nama_supplier')
+                Select::make('kategori_id')
+                    ->label('Kategori')
+                    ->relationship('kategori', 'nama_kategori')
                     ->searchable()
                     ->preload()
                     ->required()
-                ->placeholder('Pilih Supplier')
-                ->helperText('Pilih supplier dari daftar yang tersedia.'),
-                Select::make('jenis_barang')
-                    ->options([
-            'Elektronik' => 'Elektronik',
-            'Furniture' => 'Furniture',
-            'Pakaian' => 'Pakaian',
-            'Makanan' => 'Makanan',
-            'Minuman' => 'Minuman',
-            'Alat Tulis' => 'Alat tulis',
-            'Lainnya' => 'Lainnya',
-        ])
-                    ->required(),
+                    ->placeholder('Pilih Kategori'),
+                TextInput::make('nama_barang')
+                    ->required()
+                    ->label('Nama Barang'),
+                TextInput::make('satuan')
+                    ->label('Satuan')
+                    ->placeholder('Contoh: kg, pcs, box, dll'),
                 TextInput::make('jumlah_stok')
                     ->required()
-                    ->numeric(),
-                TextInput::make('harga')
+                    ->numeric()
+                    ->default(0)
+                    ->label('Jumlah Stok'),
+                TextInput::make('stok_minimum')
+                    ->numeric()
+                    ->default(0)
+                    ->label('Stok Minimum'),
+                TextInput::make('harga_jual')
                     ->required()
-                    ->numeric(),
-                DatePicker::make('tanggal_masuk')
-                    ->required(),
-                FileUpload::make('gambar')
-                    ->label('Gambar Barang')
+                    ->numeric()
+                    ->default(0)
+                    ->label('Harga Jual'),
+                TextInput::make('harga_beli')
+                    ->required()
+                    ->numeric()
+                    ->default(0)
+                    ->label('Harga Beli'),
+                TextInput::make('berat_ukuran')
+                    ->label('Berat/Ukuran')
+                    ->placeholder('Contoh: 500g, 30x20x10cm'),
+                TextInput::make('lokasi_simpan')
+                    ->label('Lokasi Simpan')
+                    ->placeholder('Contoh: Rak A1, Gudang Utama'),
+                FileUpload::make('foto')
+                    ->label('Foto Barang')
                     ->image()
                     ->disk('public')
                     ->directory('barang')
                     ->visibility('public')
                     ->maxSize(2048)
                     ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/jpg', 'image/gif']),
-                TextInput::make('keterangan'),
+                Textarea::make('deskripsi')
+                    ->label('Deskripsi')
+                    ->rows(4),
             ])
             ;
     }
